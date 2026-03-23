@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner Toolkit — Friends of the Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0E8097;
+    --teal-dark: #0a6070;
+    --teal-light: #d8eef2;
+    --teal-mid: #4DAFC0;
+    --sky: #e6f4f7;
+    --ink: #1a2530;
+    --ink-mid: #3d5060;
+    --ink-light: #6b7f8a;
+    --white: #ffffff;
+    --off-white: #f7fbfc;
+    --gold: #c8972a;
+    --gold-light: #fdf5e3;
+    --silver: #8a9baa;
+    --bronze: #a06838;
+    --border: #cde4ea;
+    --warn: #e05555;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--off-white);
+    line-height: 1.65;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0a4f5e 0%, var(--teal) 55%, var(--teal-mid) 100%);
+    color: #fff;
+    padding: 70px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -100px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; opacity: 0.88; }
+  .hero-sub {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .hero-badge-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .tier-badge {
+    padding: 6px 16px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: #fff;
+  }
+  .tier-badge.plat { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.12); }
+  .tier-badge.gold { border-color: #f0cc70; color: #f0cc70; }
+  .tier-badge.silver { border-color: #c8d8e0; color: #c8d8e0; }
+  .tier-badge.bronze { border-color: #d4a47a; color: #d4a47a; }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    padding: 0 20px;
+    box-shadow: 0 2px 10px rgba(14,128,151,0.08);
+  }
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .nav-inner a {
+    display: block;
+    padding: 14px 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-light);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    letter-spacing: -0.01em;
+  }
+  .nav-inner a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 40px 80px; }
+
+  /* ── SECTIONS ── */
+  .section { margin-top: 64px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 5px 14px 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .section-label .dot {
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .section > p.lead {
+    color: var(--ink-mid);
+    font-size: 1rem;
+    max-width: 640px;
+    margin-bottom: 32px;
+  }
+
+  /* ── TIER INDICATOR ── */
+  .tier-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .tier-pill {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tier-all { background: var(--teal-light); color: var(--teal-dark); }
+  .tier-gold-pill { background: var(--gold-light); color: var(--gold); border: 1px solid #e8c870; }
+  .tier-silver-pill { background: #eef2f4; color: #5a7080; border: 1px solid #b0c4ce; }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover { box-shadow: 0 6px 24px rgba(14,128,151,0.1); border-color: var(--teal-mid); }
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .card p {
+    font-size: 0.875rem;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+
+  /* ── EXAMPLE BLOCKS ── */
+  .example-block {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .example-header {
+    background: var(--sky);
+    padding: 12px 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .example-body {
+    padding: 22px 24px;
+  }
+  .example-body p {
+    font-size: 0.92rem;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+  .example-body p strong { color: var(--ink); }
+  .example-body .caption {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  /* ── COPY BLOCK ── */
+  .copy-box {
+    background: #f0f8fa;
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.7;
+    position: relative;
+  }
+  .copy-box em { color: var(--teal-dark); font-style: normal; font-weight: 600; }
+
+  /* ── WARNING/DON'T ── */
+  .dont-box {
+    background: #fff6f6;
+    border: 1.5px solid #f0c4c4;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+  .dont-box .dont-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dont-box p, .dont-box li {
+    font-size: 0.88rem;
+    color: #5a2020;
+    line-height: 1.6;
+  }
+  .dont-box ul { padding-left: 18px; }
+
+  /* ── DO/DON'T TWO-COL ── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 600px) { .do-dont { grid-template-columns: 1fr; } }
+  .do-box {
+    background: #f0faf4;
+    border: 1.5px solid #a8dab8;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .do-box .do-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #2a7a4a;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .do-box p, .do-box li { font-size: 0.88rem; color: #1a4030; line-height: 1.6; }
+  .do-box ul, .dont-box ul { padding-left: 18px; margin-top: 4px; }
+
+  /* ── TILE PREVIEW ── */
+  .tile-preview {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .mock-tile {
+    width: 130px;
+    height: 130px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 12px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .mock-tile.style-1 { background: linear-gradient(135deg, #0a4f5e, #0E8097); }
+  .mock-tile.style-2 { background: linear-gradient(135deg, #0E8097, #4DAFC0); }
+  .mock-tile.style-3 { background: var(--ink); }
+  .mock-tile.style-4 { background: #fff; color: var(--teal); border: 2px solid var(--teal); }
+  .mock-tile .mock-logo {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+  .mock-tile .mock-text { line-height: 1.3; font-size: 0.65rem; }
+
+  /* ── COLOR SWATCHES ── */
+  .swatch-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .swatch {
+    text-align: center;
+    font-size: 0.72rem;
+  }
+  .swatch-color {
+    width: 72px;
+    height: 56px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .swatch-name { color: var(--ink); font-weight: 600; display: block; }
+  .swatch-hex { color: var(--ink-light); }
+
+  /* ── PHOTO LIBRARY GRID ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .photo-thumb {
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    background: var(--teal-light);
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .photo-thumb:hover { border-color: var(--teal); }
+  .photo-thumb .tag {
+    display: inline-block;
+    background: rgba(14,128,151,0.15);
+    color: var(--teal-dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin: 3px 2px;
+  }
+  .photo-thumb .ph-icon { font-size: 2rem; margin-bottom: 8px; }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    margin: 16px 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--ink-mid);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '○';
+    color: var(--teal);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(120deg, #0a4f5e, var(--teal));
+    border-radius: 14px;
+    padding: 36px 40px;
+    color: #fff;
+    margin-top: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .cta-banner h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+  }
+  .cta-banner p { font-size: 0.9rem; opacity: 0.88; }
+  .cta-btn {
+    background: #fff;
+    color: var(--teal-dark);
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.15s;
+    display: inline-block;
+  }
+  .cta-btn:hover { transform: translateY(-1px); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* ── ACCORDION (physical ideas) ── */
+  .accordion-item {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .accordion-head {
+    padding: 18px 22px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    color: var(--ink);
+    transition: background 0.15s;
+  }
+  .accordion-head:hover { background: var(--sky); }
+  .accordion-head .arrow {
+    font-size: 0.8rem;
+    color: var(--teal);
+    transition: transform 0.2s;
+  }
+  .accordion-body {
+    padding: 0 22px 20px;
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    display: none;
+  }
+  .accordion-item.open .accordion-head { background: var(--sky); }
+  .accordion-item.open .accordion-body { display: block; }
+  .accordion-item.open .arrow { transform: rotate(90deg); }
+
+  /* ── VIDEO CARD ── */
+  .video-card {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 28px;
+    color: #fff;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .video-card .play-btn {
+    width: 52px;
+    height: 52px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .video-card h4 { font-size: 0.95rem; margin-bottom: 6px; }
+  .video-card p { font-size: 0.82rem; opacity: 0.75; line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    padding: 36px 24px;
+    font-size: 0.82rem;
+    margin-top: 60px;
+  }
+  .footer strong { color: #fff; }
+
+  /* ── INLINE TAG ── */
+  .tag-inline {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .hero { padding: 50px 24px 44px; }
+    .page { padding: 0 24px 60px; }
+    .sticky-nav { padding: 0 12px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .cta-banner { padding: 26px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Asthma and Respiratory Foundation NZ</p>
+    <h1>Your <em>Friends of the Foundation</em><br>Partner Toolkit</h1>
+    <p class="hero-sub">Everything you need to talk about, show off, and amplify your partnership — so your support works harder for your brand, your team, and for the 1 in 5 Kiwis living with respiratory issues.</p>
+    <div class="hero-badge-row" style="align-items:center;">
+    </div>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#checklist">Launch Checklist</a>
+    <a href="#brand">Logo Use & Messaging</a>
+    <a href="#digital">Digital & Social</a>
+    <a href="#physical">Physical & Events</a>
+    <a href="#assets">Photos & Video</a>
+    <a href="#internal">Internal Comms</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- INTRO NOTE -->
+  <div class="section" style="margin-top:48px;">
+    <p style="font-size:0.92rem;color:var(--ink-mid);max-width:680px;line-height:1.7;">This toolkit is designed for your marketing, comms, and leadership teams. The more you amplify your support, the greater the reach — for your brand, and for the 1 in 5 Kiwis living with a respiratory disease. Assets marked <span class="tag-inline">Gold+</span> are available to Gold sponsors.</p>
+  </div>
+
+
+  <!-- ─────────────────────────── LAUNCH CHECKLIST ─────────────────────────── -->
+  <section class="section" id="checklist">
+    <br>
+    <br>
+    <div class="section-label"><span class="dot"></span>Section 01</div>
+    <h2>Your 30-Day Launch Checklist</h2>
+    <p class="lead">Use this to hit the ground running when your partnership begins. Aim to complete as many as possible within the first month.</p>
+
+    <ul class="checklist">
+      <li>Download your FOF partner logo from the Asthma and Respiratory Foundation</li>
+      <li>Add FOF logo to your website footer or 'Partners' page</li>
+      <li>Update your company LinkedIn banner image</li>
+      <li>Add email signature footer across leadership / marketing team</li>
+      <li>Post a partnership announcement on LinkedIn, Facebook, Instagram</li>
+      <li>Send an all-staff internal announcement (use template in Section 03)</li>
+      <li>Add your partnership story to your website's 'About' or 'Community' section</li>
+      <li>Download images or videos to use for your content</li>
+      <li>Tell customer-facing staff about the partnership (what it is, key talking points)</li>
+      <li>Schedule at least 4 social posts across the year</li>
+      <li>Order printed collateral if exhibiting at upcoming trade shows <span class="tag-inline">Gold+</span></li>
+      <li>Place framed sponsorship certificate in a visible location in your office</li>
+      <li>Register a team for<a href="https://www.blueshirtday.org.nz" target="_blank" style="color:var(--teal);text-decoration:underline;">Blue Shirt Day</a>.</li>
+      <li>Set a calendar reminder to reshare Blue Shirt Day content in May</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+  <!-- ─────────────────────────── LOGO USE & MESSAGING ─────────────────────────── -->
+  <section class="section" id="brand">
+    <br>
+    <br>
+    <div class="section-label"><span class="dot"></span>Section 02</div>
+    <h2>Logo Use &amp; Messaging</h2>
+    <p class="lead">Use these guidelines whenever you reference your Friends of the Foundation partnership, so it always looks intentional and on-brand.</p>
+
+    <div class="example-block">
+      <div class="example-header">🏷️ Logo Usage Rules</div>
+      <div class="example-body">
+        <p>Your <strong>Friends of the Foundation partner logo</strong> signals your commitment publicly. Use it correctly:</p>
+        <div style="display:flex;gap:24px;align-items:center;justify-content:center;padding:20px 0 8px;flex-wrap:wrap;"> </div>
+        <div class="do-dont" style="margin-top:16px;">
+          <div class="do-box">
+            <div class="do-label">✓ You can</div>
+            <ul>
+              <li>Use on your website footer or 'Our Partners' page</li>
+              <li>Include in email signatures and e-newsletters</li>
+              <li>Add to social media</li>
+              <li>Use in PowerPoint decks and presentations</li>
+              <li>Include on printed flyers &amp; newsletters <span class="tag-inline">Gold+</span></li>
+              <li>Display on pull-up banners at events <span class="tag-inline">Gold+</span></li>
+            </ul>
+          </div>
+          <div class="dont-box" style="border:1.5px solid #f0c4c4;">
+            <div class="dont-label">✗ Do not</div>
+            <ul>
+              <li>Alter the logo colours or proportions</li>
+              <li>Place on product packaging (any tier)</li>
+              <li>Use on imagery that could imply the Asthma and Respiratory Foundation endorses specific health products</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="#" id="download-logos-btn" style="display:inline-block;background:var(--teal);color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;font-size:0.88rem;text-decoration:none;transition:background 0.2s;">⬇ Download the Logos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="example-header">📣 Announcing Your Partnership (Press Release / News Post)</div>
+      <div class="example-body">
+        <p><em>Use this when you first go public with your support — on your website news page, company LinkedIn, or as the basis of a media release.</em></p>
+        <div class="copy-box">
+          <strong>[COMPANY NAME] joins Asthma and Respiratory Foundation NZ as a Friends of the Foundation partner</strong><br><br>
+          [Company name] is proud to announce its partnership with the <em>Asthma and Respiratory Foundation NZ</em> — New Zealand's leading authority on respiratory health — as a [Gold/Silver/Bronze] Friend of the Foundation.<br><br>
+          As a [brief description of your company], we believe in [shared value, e.g. "healthy homes / healthy communities / supporting the people who use our products"]. That's why joining forces with the Foundation is a natural fit.<br><br>
+          One in five New Zealanders live with a respiratory disease, and the Foundation receives <em>no government funding</em>. Our support will help this vital charity continue its work: delivering best-practice clinical guidelines, funding health education in schools, and raising national awareness of respiratory conditions like asthma, COPD and bronchiectasis.<br><br>
+          <em>"[Quote from your CEO / Marketing Manager about why this partnership matters to your company]"</em><br><br>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="example-header">🌐 Website Partnership Page (Short Version)</div>
+      <div class="example-body">
+        <p><em>Recommended for your website's 'Community / Partners / About Us' section.</em></p>
+        <div class="copy-box">
+          <strong>Our commitment to respiratory health</strong><br><br>
+          [Company name] is a proud <em>Friends of the Foundation partner</em> of the Asthma and Respiratory Foundation NZ — New Zealand's leading respiratory health charity.<br><br>
+          We believe that [your relevant value]. With one million Kiwis living with a respiratory condition, and the Foundation receiving no government funding, this partnership is one way we're putting that belief into action.<br><br>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="example-header">✉️ Email Signature Footer</div>
+      <div class="example-body">
+        <p><em>Add below your standard email signature. Can be used company-wide or just by marketing &amp; leadership.</em></p>
+        <div class="copy-box">
+          🫁 <em>Proud Friends of the Foundation partner</em> — Asthma and Respiratory Foundation NZ<br>
+          <em style="font-size:0.85em;color:var(--ink-light);">Helping one million Kiwis breathe easier. No government funding.<a href="https://www.asthmafoundation.org.nz" style="color:var(--teal);">asthmafoundation.org.nz</a></em>
+        </div>
+        <p class="caption">Tip: Add the FOF partner logo as a small inline image linked to the Asthma and Respiratory Foundation website for maximum impact.</p>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="example-header">📱 Social Media Captions (Short-form)</div>
+      <div class="example-body">
+        <p><em>Adapt for LinkedIn, Facebook, or Instagram. Pair with the FOF logo or a photo from the library in Section 05.</em></p>
+        <div class="copy-box">
+          <strong>Announcement post:</strong><br>
+          We're proud to be a <em>Friends of the Foundation partner</em> of the Asthma and Respiratory Foundation NZ 🫁<br><br>
+          1 in 5 Kiwis live with a respiratory disease — and the Foundation receives zero government funding. Our partnership helps them keep doing the vital work of education, advocacy and research. Breathing easier, together. 💙
+        </div>
+        <div class="copy-box" style="margin-top:8px;">
+          <strong>Blue Shirt Day / awareness campaign:</strong><br>
+          Did you know asthma is the <em>third leading cause of death</em> in NZ? Today on Blue Shirt Day, we're reminded why our partnership with the Asthma and Respiratory Foundation NZ matters so much. Learn more at blueshirtday.org.nz 👕
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="example-header">🏢 Internal Staff Announcement</div>
+      <div class="example-body">
+        <p><em>For your team intranet, Slack/Teams channel, or all-staff email. Proud staff = powerful brand ambassadors.</em></p>
+        <div class="copy-box">
+          <strong>Subject: We're committed to helping one million Kiwis living with respiratory disease 🫁</strong><br><br>
+          Hi team,<br><br>
+          We've just formalised our partnership with the <em>Asthma and Respiratory Foundation NZ</em> as a [tier] Friend of the Foundation. This is a cause we're genuinely proud to support.<br><br>
+          The Foundation is New Zealand's leading respiratory health charity — and they receive <em>no government funding</em> whatsoever. They rely entirely on the support of businesses and individuals like us to fund health education, clinical guidelines, and to raise national awareness.<br><br>
+          Here's how you can get involved:<br>
+          • Follow @asthmaandrespiratoryfoundation on Facebook, 	Instagram and Linkedin and engage with their posts<br>
+          • Add the FOF partner badge to your LinkedIn banner<br>
+          • Mention the partnership when speaking with customers or at industry events<br>
+          • Keep an eye out for upcoming joint campaigns you can join<br><br>
+          Proud to be in this together. 💙
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label"><span class="dot"></span>Also in this section</div>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:10px;">What NOT to Say — Important Boundaries</h2>
+    <p style="color:var(--ink-mid);font-size:1rem;max-width:640px;margin-bottom:24px;">The Asthma and Respiratory Foundation partnership is a commercial sponsorship, not a clinical endorsement. Getting this right protects both parties.</p>
+
+    <div class="dont-box" style="margin-bottom:20px;">
+      <div class="dont-label">🚫 Never claim or imply</div>
+      <ul>
+        <li>"Our product is recommended by the Asthma and Respiratory Foundation NZ" — <strong>unless the Asthma and Respiratory Foundation has formally endorsed your product in writing</strong></li>
+        <li>"Our product is safe for people with asthma" — unless clinically substantiated separately</li>
+        <li>"Clinically proven to reduce asthma symptoms" — this requires independent clinical evidence</li>
+        <li>Any claim that suggests your product treats, cures, or prevents a respiratory condition</li>
+        <li>That the Asthma and Respiratory Foundation "endorses" your product or service (they endorse the partnership, not the products)</li>
+      </ul>
+    </div>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">✓ Say this</div>
+        <ul>
+          <li>"Proud Friends of the Foundation partner — Asthma and Respiratory Foundation NZ"</li>
+          <li>"[Company] supports the Asthma and Respiratory Foundation NZ"</li>
+          <li>"We're committed to respiratory health in New Zealand"</li>
+          <li>"A portion of our sales supports the Asthma and Respiratory Foundation" (only if factually true and agreed upon)</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">✗ Not this</div>
+        <ul>
+          <li>"Asthma and Respiratory Foundation-approved product"</li>
+          <li>"The official [product type] of the Asthma Foundation"</li>
+          <li>"Recommended by respiratory health experts" (unless you have specific quotes)</li>
+          <li>"Better for asthma sufferers" — without independent evidence</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-size:0.88rem;color:var(--ink-light);margin-top:20px;">If you're unsure whether a piece of copy crosses a line, send it to your us before publishing. We're here to help — not to police.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────────────────── DIGITAL & SOCIAL ─────────────────────────── -->
+  <section class="section" id="digital">
+    <br>
+    <br>    
+    <div class="section-label"><span class="dot"></span>Section 03</div>
+    <h2>Digital &amp; Social — Ideas to Make Noise</h2>
+    <p class="lead">The more you amplify your support, the more impact it creates — for the cause and for your brand equity. Here are proven tactics.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">🔗</span>
+        <h3>Partner page on your website</h3>
+        <p>Dedicate a section of your site to your Asthma and Respiratory Foundation partnership. Include the FOF logo, a short paragraph, stats about respiratory disease in NZ, and a link to arfnz.org.nz. This builds SEO value and signals community commitment.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📸</span>
+        <h3>LinkedIn profile banner</h3>
+        <p>Update your company's LinkedIn banner to include the FOF partner logo. Encourage senior leaders to do the same on personal profiles. Small touch, big signal.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📆</span>
+        <h3>Mark the awareness calendar</h3>
+        <p>Post on key Asthma and Respiratory Foundation dates: Blue Shirt Day (May), World COPD Day (November), and any campaigns your funding activates. Tag @asthmaandrespiratoryfoundation for reshares.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✉️</span>
+        <h3>eNewsletter feature</h3>
+        <p>Run a story in your regular customer newsletter about why you support the Asthma and Respiratory Foundation. Include a stat, a quote from your team, and a call to action to "learn more." Use one of the photos from Section 05.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📹</span>
+        <h3>Staff "why I support" Reels</h3>
+        <p>Film a 30-second vertical video of a staff member (or your CEO) sharing why your company chose to support the Asthma and Respiratory Foundation. Authentic, shareable, and free to produce on a smartphone.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔔</span>
+        <h3>Reshare Asthma and Respiratory Foundation content</h3>
+        <p>Follow the Asthma and Respiratory Foundation on Facebook, Instagram and LinkedIn. Regularly reshare their posts — especially campaign content, media releases, and awareness stats. Takes 30 seconds and extends their reach.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎁</span>
+        <h3>Giveaway or competition</h3>
+        <p>Run a joint social media competition with the Asthma and Respiratory Foundation as the foundation — prize your product, have entrants engage with respiratory health content. Proven high-engagement format. (Coordinate with the Asthma and Respiratory Foundation team first.)</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📝</span>
+        <h3>Blog post</h3>
+        <p>Write a post on your website about your partnership — "Why [Company] cares about respiratory health in NZ." Optimised with relevant keywords, it draws health-conscious consumers to your brand.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💬</span>
+        <h3>Customer email footer</h3>
+        <p>Add a one-liner to your transactional emails: "Proud Friends of the Foundation — supporting one million Kiwis with respiratory disease." Even order confirmations are a touchpoint.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────────────────── PHYSICAL & EVENTS ─────────────────────────── -->
+  <section class="section" id="physical">
+    <br>
+    <br>
+    <div class="section-label"><span class="dot"></span>Section 04</div>
+    <h2>Physical &amp; Events — Beyond the Screen</h2>
+    <p class="lead">Real-world visibility builds credibility with customers, staff, and industry peers in ways a social post simply can't.</p>
+
+    <div class="accordion-item open" onclick="toggleAccordion(this)">
+      <div class="accordion-head">🎪 Trade Show &amp; Exhibition Stand <span class="arrow">›</span></div>
+      <div class="accordion-body">
+        <p>Your trade show presence is prime real estate. Here's how to weave in the partnership:</p>
+        <ul style="padding-left:18px;margin-top:10px;line-height:1.9;">
+          <li><strong>Pull-up banner:</strong> Include the FOF partner logo in your standard exhibition banner alongside your own branding. "Proud Friends of the Foundation" as a footer strip works perfectly.</li>
+          <li><strong>Printed brochures:</strong> Add the FOF partner logo to any printed sales materials, with a one-liner about your support. <span class="tag-inline">Gold+</span></li>
+          <li><strong>Table display card:</strong> A small A5 tent card on your stand that explains your Asthma and Respiratory Foundation partnership and why respiratory health matters to your business.</li>
+          <li><strong>Branded giveaway:</strong> Discuss with the Asthma and Respiratory Foundation — a co-branded item (e.g., a pen, reusable bag) can be distributed at expos to raise awareness alongside your own branding.</li>
+          <li><strong>QR code:</strong> Include a QR code linking to the Asthma and Respiratory Foundation website or a joint landing page. Great talking point for stand staff.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item" onclick="toggleAccordion(this)">
+      <div class="accordion-head">🏢 Office &amp; Showroom <span class="arrow">›</span></div>
+      <div class="accordion-body">
+        <p>Your physical space tells a story about your values. Consider:</p>
+        <ul style="padding-left:18px;margin-top:10px;line-height:1.9;">
+          <li><strong>Framed sponsor certificate:</strong> The Asthma and Respiratory Foundation provides a framed certificate — hang it in your reception, boardroom, or staff kitchen. It's a natural conversation starter.</li>
+          <li><strong>Counter display / brochure stand:</strong> Request a small supply of Asthma and Respiratory Foundation brochures or fact sheets to display in customer-facing areas (waiting rooms, retail counters, reception desks).</li>
+          <li><strong>Digital signage:</strong> If you have screens in your showroom or office lobby, rotate in Asthma and Respiratory Foundation awareness content or a slide about your partnership.</li>
+          <li><strong>Staff desk cards:</strong> A small printed card for each desk with the partner logo and a fun respiratory fact — generates internal pride and curiosity from visiting clients.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item" onclick="toggleAccordion(this)">
+      <div class="accordion-head">🎤 Speaking &amp; Media Opportunities <span class="arrow">›</span></div>
+      <div class="accordion-body">
+        <ul style="padding-left:18px;margin-top:10px;line-height:1.9;">
+          <li><strong>Conference talks:</strong> If your team presents at industry events, include a sponsor acknowledgement slide — "Proudly supporting the Asthma and Respiratory Foundation NZ."</li>
+          <li><strong>Media interviews:</strong> If your company is featured in media, mentioning your Asthma and Respiratory Foundation partnership demonstrates community leadership. Prep a short talking point for your spokespeople.</li>
+          <li><strong>Awards entries:</strong> Reference your Asthma and Respiratory Foundation partnership in sustainability or CSR sections of business award entries (NZ Business Awards, Deloitte Top 200, etc.)</li>
+          <li><strong>Annual reports / impact reports:</strong> Include a paragraph or page about your Asthma and Respiratory Foundation partnership and its impact.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item" onclick="toggleAccordion(this)">
+      <div class="accordion-head">🏃 Staff Participation &amp; Fundraising <span class="arrow">›</span></div>
+      <div class="accordion-body">
+        <ul style="padding-left:18px;margin-top:10px;line-height:1.9;">
+          <li><strong>Blue Shirt Day:</strong> Encourage staff to wear blue on Blue Shirt Day and post photos on your social channels.</li>
+          <li><strong>Volunteer day:</strong> Ask the Asthma and Respiratory Foundation if there are community events where your staff could volunteer — then document it for internal comms and social media.</li>
+          <li><strong>Matching donations:</strong> If staff fundraise individually for the Asthma and Respiratory Foundation, consider a company match. Announce this internally to build goodwill and participation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────────────────── PHOTOS & VIDEO ─────────────────────────── -->
+  <section class="section" id="assets">
+    <br>
+    <br>
+    <div class="section-label"><span class="dot"></span>Section 05</div>
+    <h2>Photos &amp; Video — Ready-Made Assets</h2>
+    <p class="lead">As a Friends of the Foundation partner you have access to royalty-cleared images and ready-to-share video assets. Use them in blogs, social posts, newsletters, pull-up banners, presentations, and more — no photographer or video producer required.</p>
+
+    <div class="example-block">
+      <div class="example-header">📁 Photo &amp; Video Gallery</div>
+      <div class="example-body">
+        <p>As a Friends of the Foundation partner you have access to royalty-cleared images covering topics such as asthma, COPD, healthy homes, healthcare, children, exercise, clean air, and more. All images are cleared for commercial partner use; attribution to the Asthma and Respiratory Foundation is appreciated where practical.</p>
+        <div style="margin-top:20px;text-align:center;">
+          <a href="#" id="photo-gallery-link" style="display:inline-block;background:var(--teal);color:#fff;padding:14px 32px;border-radius:8px;font-weight:700;font-size:0.95rem;text-decoration:none;transition:background 0.2s;">📷 Access the Photo &amp; Video Gallery</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="example-header">✅ Photo Usage Guidelines</div>
+      <div class="example-body">
+        <div class="do-dont">
+          <div class="do-box">
+            <div class="do-label">✓ Approved uses</div>
+            <ul>
+              <li>Social media posts</li>
+              <li>Email newsletters &amp; EDMs</li>
+              <li>Blog &amp; website content</li>
+              <li>Pull-up banners &amp; signage</li>
+              <li>Internal presentations</li>
+              <li>PR &amp; media releases</li>
+              <li>Annual reports</li>
+            </ul>
+          </div>
+          <div class="dont-box">
+            <div class="dont-label">✗ Not permitted</div>
+            <ul>
+              <li>Resale or licensing to third parties</li>
+              <li>Alteration that misrepresents subjects</li>
+              <li>Advertising that implies clinical endorsement</li>
+              <li>Any use after partnership ends</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block" style="margin-top:8px;">
+      <div class="example-header">🎬 Video Assets</div>
+      <div class="example-body">
+        <p style="margin-bottom:18px;">Video assets may be available to share for use in your social channels, website, or presentations. To find out what's currently available and whether they're suitable for your needs, please get in touch with Paul directly.</p>
+        <div style="background:var(--sky);border-radius:10px;padding:20px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-size:2rem;">🎥</span>
+          <div>
+            <p style="font-weight:600;color:var(--ink);margin-bottom:4px;">Interested in video content?</p>
+            <p style="font-size:0.88rem;color:var(--ink-mid);">Reach out to Paul to see what video assets are available to share.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="example-header">📱 DIY Video Ideas (No Budget Required)</div>
+      <div class="example-body">
+        <ul style="padding-left:18px;line-height:2;">
+          <li><strong>"Why we care" Reel:</strong> CEO or team member to camera, 30 seconds, phone in portrait. No editing needed.</li>
+          <li><strong>Staff photo grid:</strong> Photos of staff wearing blue for Blue Shirt Day — compile into a 15-second slideshow on Canva or CapCut.</li>
+          <li><strong>Fun fact card:</strong> Record your screen showing an Asthma and Respiratory Foundation stat ("Did you know 26,300 children are hospitalised annually for respiratory illness in NZ?"). Add your logo and post as a Story.</li>
+          <li><strong>Partnership milestone:</strong> "We've now been supporting the Asthma and Respiratory Foundation for one year. Here's what that's meant." Brief reflective video for your anniversary month.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────────────────── INTERNAL COMMS ─────────────────────────── -->
+  <section class="section" id="internal">
+    <br>
+    <br>
+    <div class="section-label"><span class="dot"></span>Section 06</div>
+    <h2>Internal Comms — Inspire Your Team</h2>
+    <p class="lead">Your staff are your most powerful ambassadors. When they understand and believe in the partnership, they talk about it — and that word-of-mouth is priceless.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">📋</span>
+        <h3>Onboarding materials</h3>
+        <p>Add a paragraph to your new employee onboarding pack explaining your Asthma and Respiratory Foundation partnership. It signals company values from day one.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🖼️</span>
+        <h3>Intranet / staff hub banner</h3>
+        <p>Add the FOF partner logo and a short message to your company intranet or Slack workspace header. Keeps it front of mind year-round.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💬</span>
+        <h3>Monthly stat share</h3>
+        <p>Each month, share one Asthma and Respiratory Foundation statistic or piece of news in your team channel. Builds awareness organically without being heavy-handed.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏆</span>
+        <h3>Reward participation</h3>
+        <p>Celebrate staff who participate in Asthma and Respiratory Foundation campaigns (Blue Shirt Day, sharing posts, etc.). Recognise in team meetings or via your internal newsletter.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📺</span>
+        <h3>Staff room screen</h3>
+        <p>Add a rotating Asthma and Respiratory Foundation awareness slide or the generic partnership video to your break room or office screen rotation.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🗣️</span>
+        <h3>CEO message</h3>
+        <p>An all-staff message from your CEO, sent when the partnership begins (and annually at renewal), explaining why this cause matters to the company — drives genuine engagement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── CTA ─────────────────────────── -->
+  <div class="cta-banner">
+    <div>
+      <h3>Ready to leverage your partnership?</h3>
+      <p>Contact us for logos, images, video files, and editable templates — all you need to do is ask.</p>
+    </div>
+    <a href="mailto:paul@arfnz.org.nz" class="cta-btn">Get in touch → <span class="__cf_email__" data-cfemail="abcdd9c2cec5cfd8ebcad9cdc5d185c4d9cc85c5d1">email&#160</span></a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>Asthma and Respiratory Foundation NZ</strong><br>
+  Level 2, 85 The Terrace, Wellington 6011 · <a href=https://www.asthmafoundation.org.nz style="color: #FFFFFF;">asthmafoundation.org.nz</a> · 0800 100 506<br><br>
+  Friends of the Foundation Partner Toolkit · For partner use 
